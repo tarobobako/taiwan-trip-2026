@@ -14,7 +14,7 @@
    PICTURE full-bleed elevation profile of the route with sea at both ends, cloud sea and day segments
    COLOUR white ground, Pacific blue leads, mountain green supports, sunrise coral marks deadlines
    TYPE Noto Serif TC 700 display + Noto Sans TC text
-   LAYOUT title and three figures over a full-width profile; checklist beside road-control clock; days as date column + timed list; phone stacks */
+   LAYOUT title and three figures over a full-width profile; checklist beside road-control clock; days as date column + timed list + food and option cards; phone stacks */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#13212e,#e7eef4);--mute:light-dark(#53626f,#9fb1c1);--rule:light-dark(#dfe6ec,#24333f);--panel:light-dark(#f2f6f9,#122030);--sea:light-dark(#0b5f8a,#5bb0dc);--sea2:light-dark(#2a8fc4,#1d6b98);--land1:light-dark(#3d7261,#2d5b4c);--land2:light-dark(#1d3e35,#152d26);--far:light-dark(#a8c3ba,#1c3740);--sun:light-dark(#d9472b,#ff8a6b);--suntint:light-dark(#fdeee9,#2e1c19);--sky1:light-dark(#fde4d2,#0f1b31);--sky2:light-dark(#d4e9f5,#1b3452);--cloud:light-dark(#ffffff,#c9d6e2);--halo:light-dark(#f7f1ec,#15263b);--ok:light-dark(#2e8b6a,#47c094);--wait:light-dark(#e3e9ee,#1d2d3d);--shut:light-dark(#8d9aa6,#3b4a58)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -51,6 +51,7 @@ h3{font-size:18px;margin:0 0 4px}
 .checks label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;cursor:pointer}
 .checks input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--sea)}
 .checks span{display:block;color:var(--mute);font-size:15px}
+.checks .urgent b{color:var(--sun)}
 .checks input:checked~div{opacity:.5;text-decoration:line-through}
 .row{margin-top:18px}
 .row h3 span{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
@@ -85,13 +86,15 @@ h3{font-size:18px;margin:0 0 4px}
 .note ul{margin:6px 0 0;padding-left:1.2em}
 .note.warn{background:var(--suntint)}
 .note.warn strong{color:var(--sun)}
-.eat{margin-top:18px}
+.eat{margin-top:20px}
 .eat h3{font-size:16px;color:var(--mute);margin:0 0 8px}
 .eat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
 .eat li{border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
 .eat li b{display:block;font-size:17px}
 .eat li span{display:block;font-size:15px;color:var(--mute)}
 .eat li em{font-style:normal;font-size:13px;font-weight:700;color:var(--sea)}
+.alt li{background:var(--panel);border-color:transparent}
+.alt li em{color:var(--ok)}
 footer{background:var(--panel);font-size:15px}
 footer .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 footer ul{margin:6px 0 0;padding-left:1.2em}
@@ -133,12 +136,14 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <h2>出發前要確認</h2>
     <p class="k">打勾只會記在你自己的瀏覽器。</p>
     <ul class="checks">
-      <li><label><input type="checkbox" id="c1"><div><b>打電話問觀雲山莊</b><span>04-2599-1173。住客 06:30 前可否開車出關原上合歡山?16:30 後可否回山莊?有沒有晚餐、要不要預訂?</span></div></label></li>
+      <li class="urgent"><label><input type="checkbox" id="c1"><div><b>今天就打給觀雲山莊(04-2599-1173)</b><span>晚餐要入住前 3 天訂,12/4 是最後一天;15:00–21:00 較易打通。順便問:房價含不含早餐、住客 06:30 前可否開車出關原、16:30 後可否回山莊。</span></div></label></li>
+      <li class="urgent"><label><input type="checkbox" id="c8"><div><b>餐廳訂位</b><span>屋馬燒肉(12/8 晚)只收網上訂位、不收當日,今天就訂。另外:欣欣麵館(12/5 晚)、老家後山菜(12/6 午)、金都餐廳(12/8 午)。</span></div></label></li>
       <li><label><input type="checkbox" id="c2"><div><b>訂火車票(台鐵e訂通)</b><span>12/5 台北→花蓮最緊,當天太魯閣有峽谷音樂節。另訂 12/6 花蓮⇄瑞穗。</span></div></label></li>
-      <li><label><input type="checkbox" id="c3"><div><b>跟司機確認</b><span>清水斷崖去哪個觀景點、12/7 05:15 接人地點、12/8 超時收費。</span></div></label></li>
+      <li><label><input type="checkbox" id="c3"><div><b>跟司機確認</b><span>清水斷崖去哪個觀景點、12/7 05:15 接人地點、12/7 午餐在哪買、12/8 超時收費。</span></div></label></li>
       <li><label><input type="checkbox" id="c4"><div><b>預約 12/9 台中用車</b><span>半日包車或送機車,要在高美濕地停車場等,日落後很難即叫即有計程車。</span></div></label></li>
       <li><label><input type="checkbox" id="c5"><div><b>確認回程可網上值機</b><span>手機登機證在台中機場可用;若要到櫃檯驗證件,18:00 到就剛好卡線。</span></div></label></li>
-      <li><label><input type="checkbox" id="c6"><div><b>保暖和高山症</b><span>合歡山清晨約 0–5°C,風大:羽絨、手套、毛帽、暖暖包。上到高處慢慢行、多喝水、不喝酒。</span></div></label></li>
+      <li><label><input type="checkbox" id="c9"><div><b>查 12/9 高美濕地木棧道開放時間</b><span>漲潮前後會封閉,日落後禁止進入。看海岸資源漁業發展所網站的木棧道開放時間。</span></div></label></li>
+      <li><label><input type="checkbox" id="c6"><div><b>保暖、高山症、泡湯用品</b><span>合歡山清晨約 0–5°C,風大:羽絨、手套、毛帽、暖暖包。上到高處慢慢行、多喝水、不喝酒。瑞穗泡湯帶泳衣(大眾池要穿)和毛巾。</span></div></label></li>
       <li><label><input type="checkbox" id="c7"><div><b>12/7 早上查中橫路況</b><span>放行時段可能因天氣更改,請司機查公路局省道即時資訊。</span></div></label></li>
     </ul>
   </div>
@@ -158,17 +163,31 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
       <ol class="sched">
         <li><time>~10:00</time><div><b>CX488 抵達桃園</b><span>以早上 8 時起飛計</span></div></li>
         <li><time>~11:00</time><div><b>機場捷運直達車到台北車站</b><span>約 40 分鐘</span></div></li>
-        <li><time>~12:00</time><div><b>台鐵往花蓮</b><span>普悠瑪、太魯閣號或新自強號,約 2–2.5 小時</span></div></li>
-        <li><time>~14:30</time><div><b>到花蓮,松園別館、花蓮文創園區</b></div></li>
-        <li><time>晚上</time><div><b>東大門夜市</b></div></li>
+        <li><time>~12:00</time><div><b>台鐵往花蓮</b><span>普悠瑪、太魯閣號或新自強號,約 2–2.5 小時。在台北車站買台鐵便當車上吃</span></div></li>
+        <li><time>~14:30</time><div><b>到花蓮,松園別館、將軍府1936</b><span>松園別館 09:00–18:00,60 元可折抵消費;將軍府是日式宿舍群,10:00–22:00,免費</span></div></li>
+        <li><time>晚上</time><div><b>東大門夜市,或只在週六開的美崙夜市</b></div></li>
       </ol>
+      <div class="note"><b>買不到台北→花蓮的票:</b><ul><li>試分段購票(台北→宜蘭,再宜蘭→花蓮)</li><li>留意退票釋出,前一晚和當天早上最多</li><li>或在台北轉運站搭客運經雪隧到礁溪(約 1 小時),泡完礁溪溫泉再搭火車到花蓮</li></ul></div>
       <div class="eat"><h3>花蓮市吃什麼</h3><ul>
+        <li><em>晚餐</em><b>欣欣麵館</b><span>名為麵館,其實是海產店:無菜單生魚片、龍蝦火鍋。民國路125號,03-8336147,16:30–20:00,週末要訂位,人均 500–1,000</span></li>
+        <li><em>晚餐</em><b>艾米餐飲館</b><span>泰式合菜:打拋豬、涼拌海鮮、蝦醬高麗菜。大同街4巷4號,17:30–21:00,建議訂位</span></li>
+        <li><em>晚餐</em><b>老時光燒肉酒肴</b><span>剝皮辣椒牛肉捲,適合小酌。民國路88-1號,03-8315848,17:00–24:00,人均 800–1,000</span></li>
+        <li><em>晚餐</em><b>賴桑壽司屋</b><span>老牌平價日料、生魚片蓋飯。林森路90號,16:30 開始發號碼牌,週末排很長</span></li>
         <li><em>晚餐</em><b>液香扁食</b><span>70 多年老店,只賣一種扁食湯。信義街 42 號</span></li>
         <li><em>小吃</em><b>公正包子</b><span>小籠包、蒸餃,在地 40 多年。約 09:00–21:00</span></li>
+        <li><em>小吃</em><b>周家蒸餃小籠包</b><span>和公正包子齊名,小籠包 10 顆 70 元。公正街4-20號,營業到深夜</span></li>
         <li><em>小吃</em><b>黃車炸彈蔥油餅</b><span>整顆蛋包在蔥油餅裡,要排隊</span></li>
-        <li><em>夜市</em><b>東大門夜市</b><span>原住民美食區、烤肉串,一次吃齊</span></li>
+        <li><em>小吃</em><b>福建街香腸</b><span>炭烤大腸頭、香腸。福建街205號,13:30–18:00</span></li>
+        <li><em>甜點</em><b>一心泡泡冰</b><span>30 年老冰店,已搬到中山路48號(東大門夜市附近)。11:00–22:00</span></li>
+        <li><em>甜點</em><b>中一豆花</b><span>花生豆花 40 元。民權五街2號,10:00–22:00</span></li>
+        <li><em>夜市</em><b>東大門夜市 / 美崙夜市</b><span>東大門有原住民美食區;美崙夜市只在週六開,18:00–22:30</span></li>
       </ul></div>
-      <div class="note"><b>買不到台北→花蓮的票:</b><ul><li>試分段購票(台北→宜蘭,再宜蘭→花蓮)</li><li>留意退票釋出,前一晚和當天早上最多</li><li>或在台北轉運站搭客運經雪隧到礁溪(約 1 小時),泡完礁溪溫泉再搭火車到花蓮</li></ul></div>
+      <div class="eat alt"><h3>其他選擇</h3><ul>
+        <li><em>景點</em><b>七星潭改在今天去</b><span>離市區 15–20 分鐘,12/6 下午就更鬆</span></li>
+        <li><em>景點</em><b>賞鯨</b><span>花蓮港約 10 分鐘。12 月要東北季風減弱才開船,出航率約五至六成,前一天下午才通知</span></li>
+        <li><em>路線</em><b>經礁溪泡湯再到花蓮</b><span>車票買不到時的後備,溫泉提早一天泡</span></li>
+        <li><em>景點</em><b>花蓮鐵道文化園區</b><span>市區免費;2024 年地震後只開放戶外區</span></li>
+      </ul></div>
     </div>
   </article>
 
@@ -176,17 +195,34 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <div class="dh"><div class="date"><b>12/6</b><span>星期日</span></div><h2>瑞穗溫泉、七星潭</h2><p class="stay">住 花蓮市</p></div>
     <div>
       <ol class="sched">
-        <li><time>08:30</time><div><b>搭火車往瑞穗</b><span>自強號約 1 小時,瑞穗站再搭計程車約 10 分鐘</span></div></li>
-        <li><time>09:45</time><div><b>瑞穗牧場</b><span>喝鮮奶</span></div></li>
-        <li><time>11:00</time><div><b>瑞穗溫泉,午餐</b><span>以含鐵的「黃金湯」出名,泡到約 13:00</span></div></li>
+        <li><time>07:30</time><div><b>早餐:廟口紅茶或美崙紅茶</b><span>兩家週日都有開</span></div></li>
+        <li><time>08:30</time><div><b>搭火車往瑞穗</b><span>普悠瑪約 40 分鐘,區間車約 70 分鐘,以台鐵時刻表為準;瑞穗站再搭計程車約 10 分鐘</span></div></li>
+        <li><time>09:45</time><div><b>瑞穗牧場</b><span>08:00–17:30,喝鮮奶、吃鮮奶饅頭</span></div></li>
+        <li><time>11:00</time><div><b>瑞穗溫泉「黃金湯」</b><span>瑞穗溫泉山莊 07:00–23:00:大眾池 200 元要穿泳衣,湯屋每人 150 元不限時;自備毛巾</span></div></li>
+        <li><time>12:30</time><div><b>午餐</b><span>老家後山菜(要預約)、綠精靈鮮奶鍋,或趕車前吃綠茶肉圓</span></div></li>
         <li><time>14:00</time><div><b>搭火車回花蓮</b></div></li>
         <li><time>16:00</time><div><b>七星潭</b><span>離市區很近,散步看黃昏</span></div></li>
-        <li class="must"><time>晚上</time><div><b>便利店買翌日早餐和午餐,早睡</b><span>明天 05:15 出發,沿途補給很少</span></div></li>
+        <li class="must"><time>晚上</time><div><b>晚餐後買翌日早餐和午餐,早睡</b><span>明天 05:15 出發,太魯閣到合歡山沿路幾乎沒有餐廳</span></div></li>
       </ol>
-      <div class="eat"><h3>瑞穗吃什麼</h3><ul>
+      <div class="eat"><h3>花蓮早餐、瑞穗、晚餐吃什麼</h3><ul>
+        <li><em>早餐</em><b>廟口紅茶</b><span>鋼管紅茶、蛋餅。成功街216號,06:00 起,週三休</span></li>
+        <li><em>早餐</em><b>美崙紅茶</b><span>紅茶、高麗菜蛋餅、法國吐司。化道路8號,週末 06:00–11:30</span></li>
+        <li><em>早餐</em><b>張瑋烤肉蛋吐司</b><span>炭火現烤燒肉吐司。信義街97號,06:30–11:00,週一休</span></li>
         <li><em>早點</em><b>瑞穗牧場</b><span>鮮奶、鮮奶饅頭。08:00–17:30</span></li>
+        <li><em>早點</em><b>涂媽媽特級香粽</b><span>瑞穗站附近,肉粽配四神湯。09:00 起</span></li>
         <li><em>午餐</em><b>老家後山菜</b><span>瑞美村家常菜,份量大,要預約。11:00–13:45</span></li>
-        <li><em>簡餐</em><b>綠茶肉圓</b><span>瑞穗站附近,用在地天鶴茶。10:30–14:00,趕火車前吃剛好</span></li>
+        <li><em>午餐</em><b>綠精靈瑞穗鮮奶鍋</b><span>用在地鮮奶。成功北路52號,03-8876306,11:00–13:30,建議訂位</span></li>
+        <li><em>簡餐</em><b>綠茶肉圓</b><span>瑞穗站附近,用在地天鶴茶。10:30–14:00</span></li>
+        <li><em>甜點</em><b>吉蒸牧場</b><span>牛奶冰淇淋、65 度鮮乳,在瑞穗牧場附近,免門票</span></li>
+        <li><em>晚餐</em><b>娜滋滋烤魚</b><span>無菜單原民風:鹽烤魚、馬告滷肉飯任吃。和平路92之6號,0958-361-156,17:30–21:00,每人 350–400</span></li>
+      </ul></div>
+      <div class="eat alt"><h3>其他選擇</h3><ul>
+        <li><em>景點</em><b>雲山水(壽豐)</b><span>12 月是落羽松季,夢幻湖。車程約 30 分鐘,08:30–17:00,120 元含 50 元抵用券</span></li>
+        <li><em>景點</em><b>鯉魚潭</b><span>環湖散步,約 25 分鐘。天鵝船 2026 年翻覆後只部分復航</span></li>
+        <li><em>景點</em><b>吉安慶修院</b><span>日式寺院古蹟,約 15 分鐘。08:30–17:00,30 元</span></li>
+        <li><em>景點</em><b>林田山林業文化園區</b><span>日式林場聚落,約 1 小時。2026 年多次因堰塞湖休園,12/4 開園,出發前查林業署公告</span></li>
+        <li><em>順路</em><b>光復糖廠冰品</b><span>回程可在光復站下車。2025 年洪災後已恢復,週末 08:00–20:00</span></li>
+        <li><em>溫泉</em><b>虎爺溫泉 / 富源蝴蝶谷</b><span>虎爺 08:30 開,大眾池 250 元、湯屋 350 元起;蝴蝶谷 300 元,07:00–17:00</span></li>
       </ul></div>
     </div>
   </article>
@@ -201,15 +237,25 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
         <li><time>~08:00</time><div><b>天祥,往西上山</b><span>燕子口、長春祠仍封閉。新白楊工區每小時放行一次,可能要等</span></div></li>
         <li><time>~10:00</time><div><b>碧綠神木</b><span>海拔約 2,150 m</span></div></li>
         <li><time>~10:45</time><div><b>觀雲山莊放下行李</b></div></li>
-        <li><time>11:30</time><div><b>合歡山:小風口、合歡尖山、武嶺</b><span>精神好可行合歡東峰,上山約 1 小時。一日內由海平面上到 3,000 m 以上,要慢</span></div></li>
+        <li><time>11:30</time><div><b>合歡山:小風口、合歡尖山、武嶺</b><span>午餐在小風口販賣部或松雪樓。一日內由海平面上到 3,000 m 以上,要慢</span></div></li>
         <li class="must"><time>16:15</time><div><b>回到關原以東</b><span>若山莊在管制段內,16:30 後不能再進入</span></div></li>
-        <li><time>晚上</time><div><b>山莊晚餐(先確認),晴天看星</b></div></li>
+        <li><time>17:30</time><div><b>山莊晚餐,晴天看星</b><span>17:30–19:00,要預先訂</span></div></li>
       </ol>
-      <div class="eat"><h3>這天吃什麼</h3><ul>
-        <li><em>早餐、午餐</em><b>前一晚在花蓮買好</b><span>便利店飯糰、麵包、熱飲。太魯閣到合歡山沿路幾乎沒有餐廳</span></li>
-        <li><em>晚餐、早餐</em><b>觀雲山莊餐廳</b><span>附近沒有其他選擇,晚餐要先向山莊確認</span></li>
-      </ul></div>
       <div class="note"><b>下大雨或看不到日出:</b>改 08:00 出發,09:45 前到砂卡礑隧道東口排隊,趕 10:00–10:05 放行。後備還有 12:00–13:00。</div>
+      <div class="eat"><h3>這天吃什麼</h3><ul>
+        <li><em>早餐、午餐</em><b>前一晚在花蓮買好</b><span>便利店飯糰、麵包、熱飲,或公正包子、周家蒸餃</span></li>
+        <li><em>早餐</em><b>天祥青年活動中心伊大仕餐廳</b><span>07:00–08:30 自助 170 元,約 08:00 經過天祥。非住客能否用餐,先打 03-869-1111</span></li>
+        <li><em>午餐</em><b>小風口 合歡山管理站販賣部</b><span>便當 200 元、關東煮、熱飲、氧氣瓶。08:00–18:00,不定休,04-2599-1416</span></li>
+        <li><em>午餐</em><b>松雪樓餐廳</b><span>自助午餐 11:30–13:30,400 元。非住客能否用餐,先打 049-2801713</span></li>
+        <li><em>晚餐</em><b>觀雲山莊餐廳</b><span>17:30–19:00,套餐每人 250 元或桌菜 2,500 元;入住前 3 天要訂</span></li>
+        <li><em>宵夜</em><b>觀雲山莊販賣部</b><span>15:00–20:50,泡麵、微波食品</span></li>
+      </ul></div>
+      <div class="eat alt"><h3>其他選擇</h3><ul>
+        <li><em>步道</em><b>合歡尖山</b><span>約 400 m,來回 30–40 分鐘,最輕鬆</span></li>
+        <li><em>步道</em><b>合歡東峰</b><span>950 m 陡坡,來回 2–3 小時,精神好才行</span></li>
+        <li><em>步道</em><b>石門山</b><span>0.7 km,來回 40–60 分鐘,可留到明早看日出</span></li>
+        <li><em>提醒</em><b>武嶺不能煮食</b><span>亭子和停車場禁止煮東西,有人被罰過</span></li>
+      </ul></div>
     </div>
   </article>
 
@@ -219,20 +265,47 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
       <ol class="sched">
         <li><time>05:20</time><div><b><span class="opt">方案 A</span>上石門山看日出,約 06:20</b><span>山莊確認清晨可出關原。0.7 公里,20–30 分鐘登頂 3,237 m,360 度看日出和雲海</span></div></li>
         <li><time>06:00</time><div><b><span class="opt">方案 B</span>在山莊附近看日出</b><span>06:30 前出不了關原,就在路邊向東望立霧溪谷。早餐後上合歡山,早上仍有機會看到雲海</span></div></li>
-        <li><time>07:30</time><div><b>山莊早餐、退房</b><span>房價含早餐</span></div></li>
+        <li><time>07:30</time><div><b>山莊早餐、退房</b><span>早餐 07:00–08:00,每人 80 元,問清楚房價有沒有含</span></div></li>
         <li><time>08:15</time><div><b>經武嶺落山</b><span>台灣公路最高點 3,275 m</span></div></li>
-        <li><time>10:00</time><div><b>清境農場</b><span>青青草原或小瑞士花園,到 11:30</span></div></li>
-        <li><time>12:15</time><div><b>埔里午餐</b><span>金都餐廳(建議訂位),或簡單吃牛肉麵</span></div></li>
-        <li><time>13:30</time><div><b>日月潭</b><span>向山遊客中心、文武廟、伊達邵,到 16:00</span></div></li>
+        <li><time>10:00</time><div><b>清境農場</b><span>青青草原 08:00–17:00,270 元;週二沒有綿羊秀,10:45 有馬術秀。或小瑞士花園 09:00–21:00</span></div></li>
+        <li><time>12:15</time><div><b>埔里午餐</b><span>金都餐廳(建議訂位)、振松記米粉,或簡單吃牛肉麵</span></div></li>
+        <li><time>13:30</time><div><b>日月潭</b><span>向山遊客中心、文武廟、伊達邵。纜車 12/8 照常開,10:30–16:00,來回 420 元</span></div></li>
         <li><time>~17:30</time><div><b>到台中,包車結束</b><span>或留在日月潭看日落(約 17:10),~18:45 到台中。由清晨計已超過 13 小時,先問超時收費</span></div></li>
       </ol>
-      <div class="eat"><h3>埔里、日月潭、台中吃什麼</h3><ul>
-        <li><em>午餐</em><b>金都餐廳(埔里)</b><span>紹興酒入菜的國宴級台菜。信義路 236 號,04-9299-5096,11:00–14:30</span></li>
-        <li><em>午餐</em><b>大鼎夏荷牛肉麵館(埔里)</b><span>近國6交流道,紅燒牛肉刀削麵,黑糖豆花任吃</span></li>
-        <li><em>小吃</em><b>伊達邵碼頭一帶</b><span>豆干刈包、香菇高麗菜包</span></li>
-        <li><em>晚餐</em><b>台中:屋馬燒肉 或 逢甲夜市</b><span>屋馬人氣很高,要盡早訂位;訂不到就去逢甲夜市</span></li>
-      </ul></div>
       <div class="note">如果 12/7 晚上到 12/8 早上有寒流,台14甲翠峰至大禹嶺可能因結冰實施預警性封閉,要等早上解封才能落山。</div>
+      <div class="eat"><h3>清境、埔里、日月潭吃什麼</h3><ul>
+        <li><em>點心</em><b>妮娜巧克力工坊</b><span>清境小瑞士花園門市,09:30–21:00</span></li>
+        <li><em>早午餐</em><b>清境愛情故事館</b><span>小瑞士花園旁,09:00–21:00,低消 150 元可換小瑞士門票</span></li>
+        <li><em>午餐</em><b>塔洛彎景觀餐廳(清境)</b><span>雲南烤雞、砂鍋魚頭。信義巷25-1號,11:00 起</span></li>
+        <li><em>午餐</em><b>金都餐廳(埔里)</b><span>紹興酒入菜的國宴級台菜。信義路 236 號,04-9299-5096,11:00–14:30</span></li>
+        <li><em>午餐</em><b>振松記米粉(埔里)</b><span>芋頭米粉湯配紹興醉雞。中山路三段215號(酒廠旁),049-2982277,10:30–15:30,週三休</span></li>
+        <li><em>午餐</em><b>大鼎夏荷牛肉麵館(埔里)</b><span>近國6交流道,紅燒牛肉刀削麵,黑糖豆花任吃</span></li>
+        <li><em>小吃</em><b>阿開肉圓(埔里)</b><span>吃完留料加大骨湯。南盛街41號,09:00–19:00</span></li>
+        <li><em>小吃</em><b>雙美米糕(埔里)</b><span>紹興桂圓米糕。中山路三段265號,08:00–20:00</span></li>
+        <li><em>小吃</em><b>埔里酒廠</b><span>紹興酒蛋、紹興香腸、花雕雞泡麵,09:00–17:00,免門票</span></li>
+        <li><em>甜點</em><b>東門町鮮豆花(埔里)</b><span>鹽滷豆花,第三市場內。週一至六 09:30–18:00</span></li>
+        <li><em>小吃</em><b>金盆阿嬤香菇茶葉蛋</b><span>玄光寺碼頭,09:30–17:00,一顆 15 元</span></li>
+        <li><em>小吃</em><b>年記香菇高麗菜包</b><span>伊達邵,50–60 元,週三、四休,週二有開</span></li>
+        <li><em>小吃</em><b>劉家總統魚羹</b><span>總統魚羹、炸溪蝦。伊達邵義勇街62號,10:30–19:00</span></li>
+        <li><em>飲品</em><b>翻茶</b><span>紅玉紅茶、紅茶霜淇淋。伊達邵義勇街122號,09:00–20:30</span></li>
+      </ul></div>
+      <div class="eat"><h3>台中晚餐</h3><ul>
+        <li><em>燒肉</em><b>屋馬燒肉</b><span>台中 6 家分店。只收一個月內網上訂位、不收當日,今天就訂。每人約 1,000–2,300</span></li>
+        <li><em>燒肉</em><b>茶六燒肉堂</b><span>公益店 04-2328-1167,11:00–02:00,可網上訂,限時 120 分</span></li>
+        <li><em>火鍋</em><b>鼎王麻辣鍋</b><span>台中起家。公益店 04-2326-1718,營業到深夜,建議訂位</span></li>
+        <li><em>必比登</em><b>富貴亭</b><span>當歸鵝肉麵線、燻鵝、筒仔米糕。中區三民路二段18巷31號,到 20:00,週日休</span></li>
+        <li><em>必比登</em><b>夜間部爌肉飯</b><span>爌肉飯、虱目魚。西區精誠路109號,17:00–02:00,排隊不訂位</span></li>
+        <li><em>宵夜</em><b>李海魯肉飯</b><span>第二市場,週二 16:00–03:00 有開(週三休)</span></li>
+        <li><em>夜市</em><b>逢甲夜市</b><span>明倫蛋餅、官芝霖大腸包小腸、旺伯臭豆腐(週二有開)</span></li>
+      </ul></div>
+      <div class="eat alt"><h3>其他選擇</h3><ul>
+        <li><em>埔里</em><b>紙教堂</b><span>09:30–17:00,週三休、週二有開,70 元含 20 元折抵</span></li>
+        <li><em>埔里</em><b>廣興紙寮</b><span>手工造紙,09:00–17:00,DIY 另收費</span></li>
+        <li><em>日月潭</em><b>遊湖船</b><span>09:00–17:00,環湖券 300 元,約 15–20 分鐘一班</span></li>
+        <li><em>日月潭</em><b>日月老茶廠</b><span>試喝紅玉紅茶,免門票,08:00–17:00</span></li>
+        <li><em>日月潭</em><b>九族文化村</b><span>16:00 前入園,時間不多不太划算</span></li>
+        <li><em>台中晚上</em><b>勤美草悟聖誕村</b><span>展到 2027/1/4,8 米主樹聲光秀 17:00–21:30 每 10 分鐘一場</span></li>
+      </ul></div>
     </div>
   </article>
 
@@ -240,22 +313,46 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <div class="dh"><div class="date"><b>12/9</b><span>星期三</span></div><h2>台中、高美濕地日落、回程</h2><p class="stay">19:00 台中國際機場起飛</p></div>
     <div>
       <ol class="sched">
-        <li><time>08:30</time><div><b>第二市場早餐</b></div></li>
-        <li><time>10:00</time><div><b>宮原眼科、台中舊城</b></div></li>
-        <li><time>11:30</time><div><b>審計新村、勤美綠園道</b><span>午餐</span></div></li>
-        <li><time>14:00</time><div><b>國家歌劇院</b></div></li>
-        <li><time>15:30</time><div><b>東海大學路思義教堂</b><span>正好在往高美的路上</span></div></li>
-        <li><time>16:30</time><div><b>高美濕地木棧道</b><span>日落約 17:10。海邊風很大,帶防風外套</span></div></li>
+        <li><time>08:30</time><div><b>第二市場早餐</b><span>山河魯肉飯、阿棋福州意麵、李海魯肉飯週三休,改吃下面週三有開的攤</span></div></li>
+        <li><time>09:45</time><div><b>台中州廳、臺中市役所</b><span>州廳 2026 年 10 月重新開放,09:00–17:00</span></div></li>
+        <li><time>10:45</time><div><b>宮原眼科、第四信用合作社</b><span>冰淇淋、手信;旁邊是綠空鐵道</span></div></li>
+        <li><time>11:45</time><div><b>午餐:審計新村一帶</b></div></li>
+        <li><time>13:30</time><div><b>國家歌劇院</b><span>11:30 開館,6 樓空中花園免費</span></div></li>
+        <li><time>15:00</time><div><b>東海大學路思義教堂</b><span>外觀隨時可看,室內 16:00 才開</span></div></li>
+        <li><time>15:45</time><div><b>梧棲漁港或高美附近吃點東西</b><span>上機前來不及吃晚餐,先墊肚</span></div></li>
+        <li><time>16:30</time><div><b>高美濕地木棧道</b><span>日落約 17:10。漲潮前後木棧道會封閉,日落後禁止進入。海邊風很大,帶防風外套</span></div></li>
         <li class="must"><time>17:20</time><div><b>看到太陽落下就走,不要等晚霞</b></div></li>
         <li class="must"><time>~17:50</time><div><b>到台中國際機場</b><span>櫃檯通常起飛前約 60 分鐘關閉,登機閘口前 15–20 分鐘關閉</span></div></li>
       </ol>
+      <div class="note">約一輛半日包車(~11:30 退房起至送機),行李一直放車上,高美日落後也有車在等。</div>
       <div class="eat"><h3>台中吃什麼</h3><ul>
-        <li><em>早餐</em><b>第二市場</b><span>山河魯肉飯(排隊名店)、顏記肉包、阿棋三代福州意麵</span></li>
-        <li><em>珍奶</em><b>春水堂</b><span>珍珠奶茶發源地,台中有多間分店</span></li>
-        <li><em>甜點、手信</em><b>宮原眼科</b><span>冰淇淋;順手買太陽餅、鳳梨酥</span></li>
-        <li><em>點心</em><b>東海大學乳品小棧</b><span>校園牧場的鮮奶和冰淇淋</span></li>
+        <li><em>早餐</em><b>顏記肉包</b><span>第二市場,08:00–17:00,週二休、週三有開</span></li>
+        <li><em>早餐</em><b>王家菜頭粿糯米腸</b><span>第二市場,06:30–18:00</span></li>
+        <li><em>早餐</em><b>老賴紅茶</b><span>第二市場,招牌紅茶、豆紅。07:30–18:00,週四休</span></li>
+        <li><em>早餐</em><b>魯肉邱</b><span>爌肉飯。台灣大道一段403巷5號,08:00–13:30</span></li>
+        <li><em>早餐</em><b>嵐肉燥專賣店</b><span>第二市場,肉燥飯 40 元,09:30–15:00</span></li>
+        <li><em>早餐</em><b>上海未名麵點</b><span>中區市府路69號,07:00–13:30</span></li>
+        <li><em>午餐</em><b>富狀元豬腳</b><span>必比登。美村路一段203號,04-2301-3588,常排隊</span></li>
+        <li><em>午餐</em><b>馨苑</b><span>必比登創意台菜。民生北路106號,04-2302-9989,11:30–20:30,可訂位</span></li>
+        <li><em>午餐</em><b>上山採覓 審計店</b><span>套餐 250–295 元。昇平街43號,10:00–15:00</span></li>
+        <li><em>午餐</em><b>Hungry Jacob 漢堡</b><span>審計新村昇平街9號,11:30–14:00</span></li>
+        <li><em>午餐</em><b>醉月樓</b><span>宮原眼科 2 樓台菜,建議訂位,限時 90 分</span></li>
+        <li><em>甜點</em><b>宮原眼科 / 第四信用合作社</b><span>冰淇淋;第四信用合作社 10:00–21:00,不想排宮原就去這間</span></li>
+        <li><em>飲品</em><b>春水堂四維創始店</b><span>珍珠奶茶發源地。四維街30號,08:30–22:00</span></li>
+        <li><em>點心</em><b>東海乳品小棧</b><span>校園牧場鮮奶、冰淇淋。營業時間沒查到,先打 04-2350-0873</span></li>
+        <li><em>點心</em><b>梧棲漁港魚貨直銷中心</b><span>熟食區代客料理;美成香酥海產週三 11:00–18:30,中港烤魷魚</span></li>
+        <li><em>點心</em><b>高美脆皮手扒雞創始店</b><span>離濕地最近。清水美堤街158號,營業到 19:00</span></li>
+        <li><em>甜點</em><b>微醺小夕陽</b><span>刨冰、咖啡。清水美堤街8號,11:00–18:30</span></li>
+        <li><em>手信</em><b>太陽餅、鳳梨酥</b><span>宮原眼科(土鳳梨酥、太陽餅)、一福堂(檸檬餅)</span></li>
       </ul></div>
-      <div class="note">約一輛半日包車(~13:30 起至送機),行李一直放車上,高美日落後也有車在等。</div>
+      <div class="eat alt"><h3>其他選擇</h3><ul>
+        <li><em>景點</em><b>綠空鐵道、臺中驛鐵道文化園區</b><span>10:30–19:30,週二休、週三有開</span></li>
+        <li><em>導覽</em><b>台中州廳導覽</b><span>週三 14:30,要 3 天前網上預約(最遲 12/6)</span></li>
+        <li><em>導覽</em><b>國家歌劇院導覽</b><span>11:30、14:00、16:00,150 元,要兩天前中午前網上預約</span></li>
+        <li><em>景點</em><b>彩虹眷村</b><span>南屯,免費,週一休</span></li>
+        <li><em>體驗</em><b>太陽餅博物館 DIY</b><span>11:00–15:00 整點開課,4 人成班,04-2229-5559 預約</span></li>
+        <li><em>景點</em><b>台中海洋館</b><span>梧棲漁港旁,09:30–17:30,500 元</span></li>
+      </ul></div>
     </div>
   </article>
 </div></main>
@@ -265,26 +362,33 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <h3>電話和路況</h3>
     <ul>
       <li>觀雲山莊:04-2599-1173(花蓮縣秀林鄉關原22號)</li>
+      <li>天祥青年活動中心:03-869-1111</li>
+      <li>松雪樓:049-2801713</li>
       <li>太魯閣工務段:03-8610775</li>
       <li>公路局省道即時資訊:<a href="https://168.thb.gov.tw">168.thb.gov.tw</a></li>
     </ul>
   </div>
   <div>
-    <h3>資料來源</h3>
+    <h3>主要資料來源</h3>
     <ul>
       <li><a href="https://www.ettoday.net/news/20261127/3279527.htm">ETtoday:中橫 12 月交管</a></li>
-      <li><a href="https://www.travelking.com.tw/tourguide/scenery1338.html">TravelKing:救國團觀雲山莊</a></li>
-      <li><a href="https://uptogo.com.tw/旅遊/清水斷崖修復了嗎？/">UpToGo:清水斷崖修復了嗎</a></li>
-      <li><a href="https://www.worldjournal.com/wj/amp/story/121221/9272521">世界日報:舊蘇花公路最美路段廢線</a></li>
-      <li><a href="https://vivianexplore.tw/hualien-hot-springs-hotels/">花蓮溫泉推薦</a></li>
+      <li><a href="https://kwan.cyh.org.tw/?page_id=5817">觀雲山莊官網</a></li>
+      <li><a href="https://tienhsiang.cyh.org.tw/?page_id=5817">天祥青年活動中心</a></li>
+      <li><a href="https://recreation.forest.gov.tw/Forest/RA?typ_id=0300004">合歡山國家森林遊樂區(松雪樓)</a></li>
+      <li><a href="https://www.ropeway.com.tw/page/news/show.aspx?num=2711&amp;kind=15&amp;page=1">日月潭纜車保養公告</a></li>
+      <li><a href="https://paperdome.org.tw/service/">紙教堂</a></li>
+      <li><a href="https://www.npac-ntt.org/visit/tour/introduction/content/c-hSFDMTcuxl2">國家歌劇院導覽</a></li>
+      <li><a href="https://travel.yam.com/article/141568">台中州廳重新開放</a></li>
+      <li><a href="https://uptogo.com.tw/旅遊/清水斷崖修復了嗎？/">清水斷崖修復了嗎</a></li>
+      <li><a href="https://gofunit.com/%E8%8A%B1%E8%93%AE%E7%BE%8E%E9%A3%9F/">花蓮美食</a></li>
       <li><a href="https://supertaste.tvbs.com.tw/amp/food/353726">食尚玩家:花蓮市區美食</a></li>
       <li><a href="https://bunnyann.tw/yuliwan/">瑞穗景點和美食</a></li>
       <li><a href="https://supertaste.tvbs.com.tw/amp/travel/357298">食尚玩家:埔里美食</a></li>
       <li><a href="https://www.businesstoday.com.tw/article/category/183031/post/202510070039/">今周刊:台中第二市場</a></li>
-      <li><a href="https://travelstay.org/2026/06/18/%E5%A4%AA%E9%AD%AF%E9%96%A3%E6%AD%A5%E9%81%93-2026-%E6%9C%80%E6%96%B0%E9%96%8B%E6%94%BE%E7%8F%BE%E6%B3%81%EF%BD%9C%E4%B9%9D%E6%9B%B2%E6%B4%9E%E3%80%81%E7%87%95%E5%AD%90%E5%8F%A3%E3%80%81%E5%BE%97/">太魯閣步道 2026 開放現況</a></li>
+      <li><a href="https://guide.michelin.com/tw/zh_TW/taichung-region/taichung/restaurant/fu-kuei-ting">米其林指南:富貴亭</a></li>
     </ul>
   </div>
-  <p>日出日落時間為約數,海拔為概數。管制時段以公路局當日公告為準。餐廳營業時間會變,出發前在 Google 地圖查一次。資料整理於 2026 年 12 月 4 日。</p>
+  <p>日出日落時間為約數,海拔為概數。管制時段以公路局當日公告為準。餐廳營業時間來自 2025–2026 網上資料,部分來源有出入,出發前在 Google 地圖查一次。資料整理於 2026 年 12 月 4 日。</p>
 </div></footer>
 
 <script>
