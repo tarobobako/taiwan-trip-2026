@@ -47,6 +47,9 @@ h3{font-size:18px;margin:0 0 4px}
 .panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
 .panel p.k{margin:0 0 14px;color:var(--mute);font-size:15px}
 .checks{list-style:none;margin:0;padding:0}
+.prep .wide{grid-column:1/-1}
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 28px;align-items:start}
+.pack h3{font-size:16px;color:var(--sea);margin:16px 0 4px}
 .checks li{border-top:1px solid var(--rule);padding-block:10px}
 .checks label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;cursor:pointer}
 .checks input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--sea)}
@@ -127,7 +130,7 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <span>12/5–12/6 住花蓮市</span>
   </div>
   <nav>
-    <a href="#d5">12/5 機場→花蓮</a><a href="#d6">12/6 瑞穗溫泉</a><a href="#d7">12/7 太魯閣→合歡</a><a href="#d8">12/8 清境→日月潭</a><a href="#d9">12/9 台中→回程</a>
+    <a href="#d5">12/5 機場→花蓮</a><a href="#d6">12/6 瑞穗溫泉</a><a href="#d7">12/7 太魯閣→合歡</a><a href="#d8">12/8 清境→日月潭</a><a href="#d9">12/9 台中→回程</a><a href="#pack">行李清單</a>
   </nav>
 </div></section>
 
@@ -136,14 +139,14 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <h2>出發前要確認</h2>
     <p class="k">打勾只會記在你自己的瀏覽器。</p>
     <ul class="checks">
-      <li class="urgent"><label><input type="checkbox" id="c1"><div><b>打給松雪樓問 12/7 晚餐(049-2801713)</b><span>觀雲山莊沒有晚餐。問非住客能否吃自助晚餐(17:30–19:30,400 元)和午餐。另問觀雲山莊(04-2599-1173):早餐含不含、山莊是否在關原管制點外。</span></div></label></li>
+      <li class="urgent"><label><input type="checkbox" id="c1"><div><b>打給松雪樓問 12/7 晚餐(049-2801713)</b><span>觀雲山莊沒有晚餐。問非住客能否吃自助晚餐(17:30–19:30,400 元)和午餐。另問觀雲山莊(04-2599-1173):早餐含不含、有沒有毛巾和盥洗用品、山莊是否在關原管制點外。</span></div></label></li>
       <li class="urgent"><label><input type="checkbox" id="c8"><div><b>餐廳訂位</b><span>屋馬燒肉(12/8 晚)只收網上訂位、不收當日,今天就訂。另外:欣欣麵館(12/5 晚)、老家後山菜(12/6 午)、金都餐廳(12/8 午)。</span></div></label></li>
       <li><label><input type="checkbox" id="c2"><div><b>訂火車票(台鐵e訂通)</b><span>12/5 台北→花蓮最緊,當天太魯閣有峽谷音樂節。另訂 12/6 花蓮⇄瑞穗。</span></div></label></li>
-      <li><label><input type="checkbox" id="c3"><div><b>跟司機確認</b><span>清水斷崖去哪個觀景點、12/7 05:15 接人地點、12/7 午餐在哪買、12/8 超時收費。</span></div></label></li>
+      <li><label><input type="checkbox" id="c3"><div><b>跟司機確認</b><span>清水斷崖去哪個觀景點、12/7 05:15 接人地點、12/7 午餐在哪買、12/8 超時收費、車上有沒有帶雪鏈(路面結冰時限掛雪鏈通行)。</span></div></label></li>
       <li><label><input type="checkbox" id="c4"><div><b>預約 12/9 台中用車</b><span>半日包車或送機車,要在高美濕地停車場等,日落後很難即叫即有計程車。</span></div></label></li>
       <li><label><input type="checkbox" id="c5"><div><b>確認回程可網上值機</b><span>手機登機證在台中機場可用;若要到櫃檯驗證件,18:00 到就剛好卡線。</span></div></label></li>
       <li><label><input type="checkbox" id="c9"><div><b>查 12/9 高美濕地木棧道開放時間</b><span>漲潮前後會封閉,日落後禁止進入。看海岸資源漁業發展所網站的木棧道開放時間。</span></div></label></li>
-      <li><label><input type="checkbox" id="c6"><div><b>保暖、高山症、泡湯用品</b><span>合歡山清晨約 0–5°C,風大:羽絨、手套、毛帽、暖暖包。上到高處慢慢行、多喝水、不喝酒。瑞穗泡湯帶泳衣(大眾池要穿)和毛巾。</span></div></label></li>
+      <li><label><input type="checkbox" id="c6"><div><b>收拾行李(見下面行李清單)</b><span>合歡山清晨約 0–5°C,冷空氣來時會低過 0°C,風大。上到高處慢慢行、多喝水、不喝酒。</span></div></label></li>
       <li><label><input type="checkbox" id="c7"><div><b>12/7 早上查中橫路況</b><span>放行時段可能因天氣更改,請司機查公路局省道即時資訊。</span></div></label></li>
     </ul>
   </div>
@@ -153,6 +156,65 @@ footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
     <div id="clock"></div>
     <div class="key"><span><i style="background:var(--ok)"></i>放行</span><span><i style="background:var(--wait)"></i>管制中,要等</span><span><i style="background:repeating-linear-gradient(135deg,var(--sun) 0 3px,var(--suntint) 3px 7px)"></i>只出不進</span><span><i style="background:var(--shut)"></i>夜間封閉</span></div>
     <div class="note"><strong>觀雲山莊約在台8線 114.4K,</strong>就在關原管制點(114.6K)外的大禹嶺一側,應不受夜間封閉影響,清晨可直接上合歡山,仍請打電話確認。往西的車要在 16:30 前由天祥進入關原–天祥段。</div>
+  </div>
+  <div class="panel wide" id="pack">
+    <h2>行李清單</h2>
+    <p class="k">只帶手提行李:液體每瓶 100 ml 以下,全部放進一個 1 公升透明袋。打勾只會記在你自己的瀏覽器。</p>
+    <div class="pack">
+      <div><h3>證件和錢</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p1"><div><b>護照、入台證(網簽)</b><span>手機存一份電子檔</span></div></label></li>
+        <li><label><input type="checkbox" id="p2"><div><b>線上入境卡</b><span>台灣已改用網上填寫,抵台前填好</span></div></label></li>
+        <li><label><input type="checkbox" id="p3"><div><b>新台幣現金</b><span>夜市、冰店、山上商店多數只收現金</span></div></label></li>
+        <li><label><input type="checkbox" id="p4"><div><b>悠遊卡、信用卡</b><span>機場捷運、台鐵、便利店都可以刷悠遊卡</span></div></label></li>
+        <li><label><input type="checkbox" id="p5"><div><b>火車票、回程登機證</b><span>存在手機:台鐵e訂通、航空公司 App</span></div></label></li>
+      </ul></div>
+      <div><h3>合歡山保暖(12/7–12/8)</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p6"><div><b>羽絨外套</b><span>上機時穿著,省手提行李位置</span></div></label></li>
+        <li><label><input type="checkbox" id="p7"><div><b>防風防水外套</b><span>山上風大,冷空氣來時可能有冰霰;高美濕地傍晚海風也用得著</span></div></label></li>
+        <li><label><input type="checkbox" id="p8"><div><b>保暖內衣、保暖褲</b></div></label></li>
+        <li><label><input type="checkbox" id="p9"><div><b>刷毛衣或毛衣</b><span>穿在中間一層</span></div></label></li>
+        <li><label><input type="checkbox" id="p10"><div><b>毛帽、手套、頸巾</b><span>手套最好可以觸控手機</span></div></label></li>
+        <li><label><input type="checkbox" id="p11"><div><b>厚襪兩對</b></div></label></li>
+        <li><label><input type="checkbox" id="p12"><div><b>防滑好走的鞋</b><span>步道多石級,清晨路面可能結冰;一雙穿全程</span></div></label></li>
+        <li><label><input type="checkbox" id="p13"><div><b>暖暖包</b><span>到台灣在便利店買</span></div></label></li>
+        <li><label><input type="checkbox" id="p14"><div><b>保溫瓶</b><span>在山莊裝熱水</span></div></label></li>
+      </ul></div>
+      <div><h3>高山和山路</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p15"><div><b>暈車藥</b><span>中橫、台14甲、清境→埔里全是彎路,上車前半小時吃</span></div></label></li>
+        <li><label><input type="checkbox" id="p16"><div><b>止痛藥</b><span>高山頭痛用;有高山症病史的話出發前先問醫生</span></div></label></li>
+        <li><label><input type="checkbox" id="p17"><div><b>頭燈或手電筒</b><span>05:15 出發、看星、石門山日出,都在天黑時</span></div></label></li>
+        <li><label><input type="checkbox" id="p18"><div><b>太陽眼鏡、防曬、潤唇膏、潤膚霜</b><span>高山紫外線強、空氣很乾</span></div></label></li>
+        <li><label><input type="checkbox" id="p19"><div><b>零食、水</b><span>朱古力、能量棒;山上商店少</span></div></label></li>
+        <li><label><input type="checkbox" id="p20"><div><b>紙巾、濕紙巾、垃圾袋</b><span>清水斷崖觀景台沒有廁所;國家公園垃圾要自己帶走</span></div></label></li>
+      </ul></div>
+      <div><h3>瑞穗泡湯(12/6)</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p21"><div><b>泳衣</b><span>大眾池要穿</span></div></label></li>
+        <li><label><input type="checkbox" id="p22"><div><b>泳帽</b><span>有些大眾池要戴,帶著最穩陣</span></div></label></li>
+        <li><label><input type="checkbox" id="p23"><div><b>毛巾</b><span>觀雲山莊有沒有提供,打電話時一併問</span></div></label></li>
+        <li><label><input type="checkbox" id="p24"><div><b>防水袋</b><span>裝濕泳衣</span></div></label></li>
+      </ul></div>
+      <div><h3>平地衣物(花蓮、台中約 15–24°C)</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p25"><div><b>短袖、薄長袖 4–5 件</b></div></label></li>
+        <li><label><input type="checkbox" id="p26"><div><b>長褲 2 條</b></div></label></li>
+        <li><label><input type="checkbox" id="p27"><div><b>雨傘或輕便雨衣</b><span>花蓮 12 月常下雨</span></div></label></li>
+        <li><label><input type="checkbox" id="p28"><div><b>內衣褲、襪、睡衣</b></div></label></li>
+        <li><label><input type="checkbox" id="p29"><div><b>小背包</b><span>每天出門用</span></div></label></li>
+      </ul></div>
+      <div><h3>盥洗和藥物</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p30"><div><b>牙刷、牙膏、洗髮沐浴、護膚品</b><span>台灣旅館多數不再主動提供牙刷、小瓶洗髮水;液體 100 ml 以下</span></div></label></li>
+        <li><label><input type="checkbox" id="p31"><div><b>個人藥物</b><span>另加腸胃藥、感冒藥、膠布</span></div></label></li>
+      </ul></div>
+      <div><h3>電子</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p32"><div><b>轉換插頭</b><span>台灣是美式扁腳插頭、110V。只限 220V 的風筒不能用</span></div></label></li>
+        <li><label><input type="checkbox" id="p33"><div><b>充電器、充電線</b></div></label></li>
+        <li><label><input type="checkbox" id="p34"><div><b>尿袋(行動電源)</b><span>只能放手提行李,機上不能使用或充電</span></div></label></li>
+        <li><label><input type="checkbox" id="p35"><div><b>上網卡或 eSIM、離線地圖</b><span>中橫部分路段沒有訊號,先下載離線地圖</span></div></label></li>
+        <li><label><input type="checkbox" id="p36"><div><b>相機、腳架、後備電池</b><span>冷天電池耗得快,放在貼身口袋</span></div></label></li>
+      </ul></div>
+      <div><h3>回程只有手提(12/9)</h3><ul class="checks">
+        <li><label><input type="checkbox" id="p37"><div><b>手信選固體</b><span>太陽餅、鳳梨酥、牛軋糖、麻糬沒問題。剝皮辣椒、醬料、蜂蜜、酒都算液體,超過 100 ml 過不了安檢</span></div></label></li>
+      </ul></div>
+    </div>
   </div>
 </div></section>
 
