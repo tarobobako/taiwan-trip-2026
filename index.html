@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>花蓮合歡台中五日</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, shared with companions
+   IDEA a cross-section of Taiwan crossed east to west: Pacific sunrise, alpine sunrise, Strait sunset
+   PICTURE full-bleed elevation profile of the route with sea at both ends, cloud sea and day segments
+   COLOUR white ground, Pacific blue leads, mountain green supports, sunrise coral marks deadlines
+   TYPE Noto Serif TC 700 display + Noto Sans TC text
+   LAYOUT title and three figures over a full-width profile; checklist beside road-control clock; days as date column + timed list; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#13212e,#e7eef4);--mute:light-dark(#53626f,#9fb1c1);--rule:light-dark(#dfe6ec,#24333f);--panel:light-dark(#f2f6f9,#122030);--sea:light-dark(#0b5f8a,#5bb0dc);--sea2:light-dark(#2a8fc4,#1d6b98);--land1:light-dark(#3d7261,#2d5b4c);--land2:light-dark(#1d3e35,#152d26);--far:light-dark(#a8c3ba,#1c3740);--sun:light-dark(#d9472b,#ff8a6b);--suntint:light-dark(#fdeee9,#2e1c19);--sky1:light-dark(#fde4d2,#0f1b31);--sky2:light-dark(#d4e9f5,#1b3452);--cloud:light-dark(#ffffff,#c9d6e2);--halo:light-dark(#f7f1ec,#15263b);--ok:light-dark(#2e8b6a,#47c094);--wait:light-dark(#e3e9ee,#1d2d3d);--shut:light-dark(#8d9aa6,#3b4a58)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;margin:0}
+a{color:var(--sea)}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-top:clamp(24px,4vw,52px);padding-bottom:6px}
+h1{font:700 clamp(32px,5vw,52px)/1.1 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.sub{margin:0;color:var(--mute);max-width:36em}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.fg b{display:block;font-size:28px;line-height:1.1;color:var(--sea);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--mute)}
+.fig{position:relative;height:clamp(250px,30vw,340px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lab{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.lab .el{font-weight:400;fill:var(--mute)}
+.dl{font-size:13px;font-weight:700;fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:16px 4px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:6px;vertical-align:-1px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px 0}
+nav a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav a:hover{border-color:var(--sea);color:var(--sea)}
+.band{padding-block:clamp(24px,4vw,48px)}
+h2{font:700 clamp(22px,2.6vw,28px)/1.25 "Noto Serif TC","Songti TC",serif;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 4px}
+.prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.panel p.k{margin:0 0 14px;color:var(--mute);font-size:15px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{border-top:1px solid var(--rule);padding-block:10px}
+.checks label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;cursor:pointer}
+.checks input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--sea)}
+.checks span{display:block;color:var(--mute);font-size:15px}
+.checks input:checked~div{opacity:.5;text-decoration:line-through}
+.row{margin-top:18px}
+.row h3 span{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.bar{position:relative;height:30px;border-radius:6px;background:var(--shut);margin-top:6px}
+.bar i{position:absolute;top:0;bottom:0;display:block}
+.bar .w{background:var(--wait)}
+.bar .o{background:var(--ok);min-width:3px}
+.bar .x{background:repeating-linear-gradient(135deg,var(--sun) 0 3px,var(--suntint) 3px 7px)}
+.mk{position:relative;height:24px}
+.mk b{position:absolute;top:-36px;width:2px;height:38px;background:var(--sun)}
+.mk span{position:absolute;top:4px;font-size:13px;font-weight:700;color:var(--sun);white-space:nowrap}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute);margin-top:4px}
+.ticks span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+.day{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px;padding-block:28px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.date b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--sea);font-variant-numeric:tabular-nums}
+.date span{font-size:15px;color:var(--mute)}
+.dh h2{margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:1px 10px;margin:6px 0}
+.stay{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.sched{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:20px;list-style:none;margin:0;padding:0}
+.sched li{display:contents}
+.sched time,.sched div{border-top:1px solid var(--rule);padding-block:11px}
+.sched li:first-child time,.sched li:first-child div{border-top:0}
+.sched time{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched div span{display:block;color:var(--mute);font-size:15px}
+.sched .must time{color:var(--sun)}
+.sched .must div b{color:var(--sun)}
+.opt{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--sea);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.note{background:var(--panel);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.note ul{margin:6px 0 0;padding-left:1.2em}
+.note.warn{background:var(--suntint)}
+.note.warn strong{color:var(--sun)}
+.eat{margin-top:18px}
+.eat h3{font-size:16px;color:var(--mute);margin:0 0 8px}
+.eat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.eat li{border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.eat li b{display:block;font-size:17px}
+.eat li span{display:block;font-size:15px;color:var(--mute)}
+.eat li em{font-style:normal;font-size:13px;font-weight:700;color:var(--sea)}
+footer{background:var(--panel);font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+footer p{color:var(--mute);margin:16px 0 0;font-size:14px}
+@media(max-width:860px){.prep,footer .cols{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:end}.dh h2,.dh .tag,.dh .stay{grid-column:2}.dh h2{margin-top:0}}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.figs{gap:14px 22px}.fg b{font-size:22px}}
+@media(max-width:480px){.dh{grid-template-columns:minmax(0,1fr)}.dh h2,.dh .tag,.dh .stay{grid-column:1}.dh h2{margin-top:8px}.sched{column-gap:14px}.sched time{font-size:16px}}
+</style>
+
+<header class="hero">
+  <div class="g"><div class="wrap head">
+    <div>
+      <h1>花蓮 → 合歡山 → 台中</h1>
+      <p class="sub">2026 年 12 月 5 日至 9 日,五天四夜。由太平洋岸出發,穿過太魯閣峽谷,翻越合歡山,最後到台灣海峽看日落。</p>
+    </div>
+    <div class="figs">
+      <div class="fg"><b>3,275 m</b><span>最高點 武嶺</span></div>
+      <div class="fg"><b>2 天</b><span>包車 12/7–12/8</span></div>
+      <div class="fg"><b>19:00</b><span>12/9 台中起飛</span></div>
+    </div>
+  </div></div>
+  <div class="fig" id="prof" role="img" aria-label="行程海拔剖面:花蓮海邊經太魯閣、觀雲山莊、武嶺 3,275 米,下降到清境、日月潭,到台中高美濕地"></div>
+</header>
+
+<section class="g"><div class="wrap">
+  <div class="legend">
+    <span><i></i>12/7 清水斷崖日出 約 06:20</span>
+    <span><i></i>12/8 合歡山日出 約 06:20</span>
+    <span><i></i>12/9 高美濕地日落 約 17:10</span>
+    <span>12/5–12/6 住花蓮市</span>
+  </div>
+  <nav>
+    <a href="#d5">12/5 機場→花蓮</a><a href="#d6">12/6 瑞穗溫泉</a><a href="#d7">12/7 太魯閣→合歡</a><a href="#d8">12/8 清境→日月潭</a><a href="#d9">12/9 台中→回程</a>
+  </nav>
+</div></section>
+
+<section class="g band"><div class="wrap prep">
+  <div class="panel">
+    <h2>出發前要確認</h2>
+    <p class="k">打勾只會記在你自己的瀏覽器。</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c1"><div><b>打電話問觀雲山莊</b><span>04-2599-1173。住客 06:30 前可否開車出關原上合歡山?16:30 後可否回山莊?有沒有晚餐、要不要預訂?</span></div></label></li>
+      <li><label><input type="checkbox" id="c2"><div><b>訂火車票(台鐵e訂通)</b><span>12/5 台北→花蓮最緊,當天太魯閣有峽谷音樂節。另訂 12/6 花蓮⇄瑞穗。</span></div></label></li>
+      <li><label><input type="checkbox" id="c3"><div><b>跟司機確認</b><span>清水斷崖去哪個觀景點、12/7 05:15 接人地點、12/8 超時收費。</span></div></label></li>
+      <li><label><input type="checkbox" id="c4"><div><b>預約 12/9 台中用車</b><span>半日包車或送機車,要在高美濕地停車場等,日落後很難即叫即有計程車。</span></div></label></li>
+      <li><label><input type="checkbox" id="c5"><div><b>確認回程可網上值機</b><span>手機登機證在台中機場可用;若要到櫃檯驗證件,18:00 到就剛好卡線。</span></div></label></li>
+      <li><label><input type="checkbox" id="c6"><div><b>保暖和高山症</b><span>合歡山清晨約 0–5°C,風大:羽絨、手套、毛帽、暖暖包。上到高處慢慢行、多喝水、不喝酒。</span></div></label></li>
+      <li><label><input type="checkbox" id="c7"><div><b>12/7 早上查中橫路況</b><span>放行時段可能因天氣更改,請司機查公路局省道即時資訊。</span></div></label></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>中橫 12 月放行時段</h2>
+    <p class="k">12/7 是週一,照平日管制。綠色才能通過。</p>
+    <div id="clock"></div>
+    <div class="key"><span><i style="background:var(--ok)"></i>放行</span><span><i style="background:var(--wait)"></i>管制中,要等</span><span><i style="background:repeating-linear-gradient(135deg,var(--sun) 0 3px,var(--suntint) 3px 7px)"></i>只出不進</span><span><i style="background:var(--shut)"></i>夜間封閉</span></div>
+    <div class="note warn"><strong>觀雲山莊很可能在關原管制點以東,即夜間封閉路段內。</strong>若是,清晨 06:30 前出不了關原,傍晚 16:30 後也回不了山莊。</div>
+  </div>
+</div></section>
+
+<main class="g"><div class="wrap">
+  <article class="day" id="d5">
+    <div class="dh"><div class="date"><b>12/5</b><span>星期六</span></div><h2>機場直接到花蓮</h2><p class="stay">住 花蓮市</p></div>
+    <div>
+      <ol class="sched">
+        <li><time>~10:00</time><div><b>CX488 抵達桃園</b><span>以早上 8 時起飛計</span></div></li>
+        <li><time>~11:00</time><div><b>機場捷運直達車到台北車站</b><span>約 40 分鐘</span></div></li>
+        <li><time>~12:00</time><div><b>台鐵往花蓮</b><span>普悠瑪、太魯閣號或新自強號,約 2–2.5 小時</span></div></li>
+        <li><time>~14:30</time><div><b>到花蓮,松園別館、花蓮文創園區</b></div></li>
+        <li><time>晚上</time><div><b>東大門夜市</b></div></li>
+      </ol>
+      <div class="eat"><h3>花蓮市吃什麼</h3><ul>
+        <li><em>晚餐</em><b>液香扁食</b><span>70 多年老店,只賣一種扁食湯。信義街 42 號</span></li>
+        <li><em>小吃</em><b>公正包子</b><span>小籠包、蒸餃,在地 40 多年。約 09:00–21:00</span></li>
+        <li><em>小吃</em><b>黃車炸彈蔥油餅</b><span>整顆蛋包在蔥油餅裡,要排隊</span></li>
+        <li><em>夜市</em><b>東大門夜市</b><span>原住民美食區、烤肉串,一次吃齊</span></li>
+      </ul></div>
+      <div class="note"><b>買不到台北→花蓮的票:</b><ul><li>試分段購票(台北→宜蘭,再宜蘭→花蓮)</li><li>留意退票釋出,前一晚和當天早上最多</li><li>或在台北轉運站搭客運經雪隧到礁溪(約 1 小時),泡完礁溪溫泉再搭火車到花蓮</li></ul></div>
+    </div>
+  </article>
+
+  <article class="day" id="d6">
+    <div class="dh"><div class="date"><b>12/6</b><span>星期日</span></div><h2>瑞穗溫泉、七星潭</h2><p class="stay">住 花蓮市</p></div>
+    <div>
+      <ol class="sched">
+        <li><time>08:30</time><div><b>搭火車往瑞穗</b><span>自強號約 1 小時,瑞穗站再搭計程車約 10 分鐘</span></div></li>
+        <li><time>09:45</time><div><b>瑞穗牧場</b><span>喝鮮奶</span></div></li>
+        <li><time>11:00</time><div><b>瑞穗溫泉,午餐</b><span>以含鐵的「黃金湯」出名,泡到約 13:00</span></div></li>
+        <li><time>14:00</time><div><b>搭火車回花蓮</b></div></li>
+        <li><time>16:00</time><div><b>七星潭</b><span>離市區很近,散步看黃昏</span></div></li>
+        <li class="must"><time>晚上</time><div><b>便利店買翌日早餐和午餐,早睡</b><span>明天 05:15 出發,沿途補給很少</span></div></li>
+      </ol>
+      <div class="eat"><h3>瑞穗吃什麼</h3><ul>
+        <li><em>早點</em><b>瑞穗牧場</b><span>鮮奶、鮮奶饅頭。08:00–17:30</span></li>
+        <li><em>午餐</em><b>老家後山菜</b><span>瑞美村家常菜,份量大,要預約。11:00–13:45</span></li>
+        <li><em>簡餐</em><b>綠茶肉圓</b><span>瑞穗站附近,用在地天鶴茶。10:30–14:00,趕火車前吃剛好</span></li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="day" id="d7">
+    <div class="dh"><div class="date"><b>12/7</b><span>星期一</span></div><h2>清水斷崖日出、太魯閣、合歡山</h2><span class="tag">包車第 1 天</span><p class="stay">住 觀雲山莊 2,374 m</p></div>
+    <div>
+      <ol class="sched">
+        <li><time>05:15</time><div><b>花蓮市出發</b></div></li>
+        <li><time>05:50</time><div><b>清水斷崖看日出,約 06:20</b><span>崇德一帶,由司機揀觀景點。舊蘇花公路部分路段已廢線</span></div></li>
+        <li class="must"><time>07:00</time><div><b>經砂卡礑隧道東口,趕 06:30–08:00 放行</b><span>全日最長的放行時段</span></div></li>
+        <li><time>~08:00</time><div><b>天祥,往西上山</b><span>燕子口、長春祠仍封閉。新白楊工區每小時放行一次,可能要等</span></div></li>
+        <li><time>~10:00</time><div><b>碧綠神木</b><span>海拔約 2,150 m</span></div></li>
+        <li><time>~10:45</time><div><b>觀雲山莊放下行李</b></div></li>
+        <li><time>11:30</time><div><b>合歡山:小風口、合歡尖山、武嶺</b><span>精神好可行合歡東峰,上山約 1 小時。一日內由海平面上到 3,000 m 以上,要慢</span></div></li>
+        <li class="must"><time>16:15</time><div><b>回到關原以東</b><span>若山莊在管制段內,16:30 後不能再進入</span></div></li>
+        <li><time>晚上</time><div><b>山莊晚餐(先確認),晴天看星</b></div></li>
+      </ol>
+      <div class="eat"><h3>這天吃什麼</h3><ul>
+        <li><em>早餐、午餐</em><b>前一晚在花蓮買好</b><span>便利店飯糰、麵包、熱飲。太魯閣到合歡山沿路幾乎沒有餐廳</span></li>
+        <li><em>晚餐、早餐</em><b>觀雲山莊餐廳</b><span>附近沒有其他選擇,晚餐要先向山莊確認</span></li>
+      </ul></div>
+      <div class="note"><b>下大雨或看不到日出:</b>改 08:00 出發,09:45 前到砂卡礑隧道東口排隊,趕 10:00–10:05 放行。後備還有 12:00–13:00。</div>
+    </div>
+  </article>
+
+  <article class="day" id="d8">
+    <div class="dh"><div class="date"><b>12/8</b><span>星期二</span></div><h2>合歡山日出、清境、日月潭</h2><span class="tag">包車第 2 天</span><p class="stay">住 台中市區</p></div>
+    <div>
+      <ol class="sched">
+        <li><time>05:20</time><div><b><span class="opt">方案 A</span>上石門山看日出,約 06:20</b><span>山莊確認清晨可出關原。0.7 公里,20–30 分鐘登頂 3,237 m,360 度看日出和雲海</span></div></li>
+        <li><time>06:00</time><div><b><span class="opt">方案 B</span>在山莊附近看日出</b><span>06:30 前出不了關原,就在路邊向東望立霧溪谷。早餐後上合歡山,早上仍有機會看到雲海</span></div></li>
+        <li><time>07:30</time><div><b>山莊早餐、退房</b><span>房價含早餐</span></div></li>
+        <li><time>08:15</time><div><b>經武嶺落山</b><span>台灣公路最高點 3,275 m</span></div></li>
+        <li><time>10:00</time><div><b>清境農場</b><span>青青草原或小瑞士花園,到 11:30</span></div></li>
+        <li><time>12:15</time><div><b>埔里午餐</b><span>金都餐廳(建議訂位),或簡單吃牛肉麵</span></div></li>
+        <li><time>13:30</time><div><b>日月潭</b><span>向山遊客中心、文武廟、伊達邵,到 16:00</span></div></li>
+        <li><time>~17:30</time><div><b>到台中,包車結束</b><span>或留在日月潭看日落(約 17:10),~18:45 到台中。由清晨計已超過 13 小時,先問超時收費</span></div></li>
+      </ol>
+      <div class="eat"><h3>埔里、日月潭、台中吃什麼</h3><ul>
+        <li><em>午餐</em><b>金都餐廳(埔里)</b><span>紹興酒入菜的國宴級台菜。信義路 236 號,04-9299-5096,11:00–14:30</span></li>
+        <li><em>午餐</em><b>大鼎夏荷牛肉麵館(埔里)</b><span>近國6交流道,紅燒牛肉刀削麵,黑糖豆花任吃</span></li>
+        <li><em>小吃</em><b>伊達邵碼頭一帶</b><span>豆干刈包、香菇高麗菜包</span></li>
+        <li><em>晚餐</em><b>台中:屋馬燒肉 或 逢甲夜市</b><span>屋馬人氣很高,要盡早訂位;訂不到就去逢甲夜市</span></li>
+      </ul></div>
+      <div class="note">如果 12/7 晚上到 12/8 早上有寒流,台14甲翠峰至大禹嶺可能因結冰實施預警性封閉,要等早上解封才能落山。</div>
+    </div>
+  </article>
+
+  <article class="day" id="d9">
+    <div class="dh"><div class="date"><b>12/9</b><span>星期三</span></div><h2>台中、高美濕地日落、回程</h2><p class="stay">19:00 台中國際機場起飛</p></div>
+    <div>
+      <ol class="sched">
+        <li><time>08:30</time><div><b>第二市場早餐</b></div></li>
+        <li><time>10:00</time><div><b>宮原眼科、台中舊城</b></div></li>
+        <li><time>11:30</time><div><b>審計新村、勤美綠園道</b><span>午餐</span></div></li>
+        <li><time>14:00</time><div><b>國家歌劇院</b></div></li>
+        <li><time>15:30</time><div><b>東海大學路思義教堂</b><span>正好在往高美的路上</span></div></li>
+        <li><time>16:30</time><div><b>高美濕地木棧道</b><span>日落約 17:10。海邊風很大,帶防風外套</span></div></li>
+        <li class="must"><time>17:20</time><div><b>看到太陽落下就走,不要等晚霞</b></div></li>
+        <li class="must"><time>~17:50</time><div><b>到台中國際機場</b><span>櫃檯通常起飛前約 60 分鐘關閉,登機閘口前 15–20 分鐘關閉</span></div></li>
+      </ol>
+      <div class="eat"><h3>台中吃什麼</h3><ul>
+        <li><em>早餐</em><b>第二市場</b><span>山河魯肉飯(排隊名店)、顏記肉包、阿棋三代福州意麵</span></li>
+        <li><em>珍奶</em><b>春水堂</b><span>珍珠奶茶發源地,台中有多間分店</span></li>
+        <li><em>甜點、手信</em><b>宮原眼科</b><span>冰淇淋;順手買太陽餅、鳳梨酥</span></li>
+        <li><em>點心</em><b>東海大學乳品小棧</b><span>校園牧場的鮮奶和冰淇淋</span></li>
+      </ul></div>
+      <div class="note">約一輛半日包車(~13:30 起至送機),行李一直放車上,高美日落後也有車在等。</div>
+    </div>
+  </article>
+</div></main>
+
+<footer class="g band"><div class="wrap cols">
+  <div>
+    <h3>電話和路況</h3>
+    <ul>
+      <li>觀雲山莊:04-2599-1173(花蓮縣秀林鄉關原22號)</li>
+      <li>太魯閣工務段:03-8610775</li>
+      <li>公路局省道即時資訊:<a href="https://168.thb.gov.tw">168.thb.gov.tw</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>資料來源</h3>
+    <ul>
+      <li><a href="https://www.ettoday.net/news/20261127/3279527.htm">ETtoday:中橫 12 月交管</a></li>
+      <li><a href="https://www.travelking.com.tw/tourguide/scenery1338.html">TravelKing:救國團觀雲山莊</a></li>
+      <li><a href="https://uptogo.com.tw/旅遊/清水斷崖修復了嗎？/">UpToGo:清水斷崖修復了嗎</a></li>
+      <li><a href="https://www.worldjournal.com/wj/amp/story/121221/9272521">世界日報:舊蘇花公路最美路段廢線</a></li>
+      <li><a href="https://vivianexplore.tw/hualien-hot-springs-hotels/">花蓮溫泉推薦</a></li>
+      <li><a href="https://supertaste.tvbs.com.tw/amp/food/353726">食尚玩家:花蓮市區美食</a></li>
+      <li><a href="https://bunnyann.tw/yuliwan/">瑞穗景點和美食</a></li>
+      <li><a href="https://supertaste.tvbs.com.tw/amp/travel/357298">食尚玩家:埔里美食</a></li>
+      <li><a href="https://www.businesstoday.com.tw/article/category/183031/post/202510070039/">今周刊:台中第二市場</a></li>
+      <li><a href="https://travelstay.org/2026/06/18/%E5%A4%AA%E9%AD%AF%E9%96%A3%E6%AD%A5%E9%81%93-2026-%E6%9C%80%E6%96%B0%E9%96%8B%E6%94%BE%E7%8F%BE%E6%B3%81%EF%BD%9C%E4%B9%9D%E6%9B%B2%E6%B4%9E%E3%80%81%E7%87%95%E5%AD%90%E5%8F%A3%E3%80%81%E5%BE%97/">太魯閣步道 2026 開放現況</a></li>
+    </ul>
+  </div>
+  <p>日出日落時間為約數,海拔為概數。管制時段以公路局當日公告為準。餐廳營業時間會變,出發前在 Google 地圖查一次。資料整理於 2026 年 12 月 4 日。</p>
+</div></footer>
+
+<script>
+{
+const stops=[
+{t:.03,e:10,n:'花蓮',k:1,lv:0},{t:.09,e:40,n:'清水斷崖',k:1,lv:1},{t:.14,e:60,n:'太魯閣口',lv:0},{t:.17,e:260},
+{t:.21,e:480,n:'天祥',k:1,lv:1},{t:.26,e:1100},{t:.30,e:1650,n:'新白楊',lv:0},{t:.36,e:2150,n:'碧綠神木',lv:1},
+{t:.42,e:2374,n:'觀雲山莊',k:1,lv:0,stay:1},{t:.455,e:2600},{t:.49,e:3237,n:'石門山',lv:1},{t:.53,e:3275,n:'武嶺',k:1,lv:0,top:1},
+{t:.57,e:3079},{t:.61,e:2300},{t:.645,e:1750,n:'清境',lv:1},{t:.67,e:1000},{t:.69,e:450,n:'埔里',lv:0,a:'start'},
+{t:.74,e:748,n:'日月潭',k:1,lv:1},{t:.78,e:380},{t:.84,e:80,n:'台中',k:1,lv:0},{t:.96,e:4,n:'高美濕地',k:1,lv:1}];
+const days=[[.03,.42,'12/7 一'],[.42,.84,'12/8 二'],[.84,.97,'12/9 三']];
+const interp=t=>{if(t<=0||t>=1)return 0;let a={t:0,e:0};for(const s of stops.concat([{t:1,e:0}])){if(s.t>=t)return a.e+(s.e-a.e)*(t-a.t)/(s.t-a.t);a=s}return 0};
+const curve=p=>{let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;d+=`C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+const sun=(cx,cy,r,half)=>{let g=`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--sun)"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4,sn=Math.sin(a),cs=Math.cos(a);if(half&&sn>-.01)continue;g+=`<line x1="${cx+cs*(r+4)}" y1="${cy+sn*(r+4)}" x2="${cx+cs*(r+10)}" y2="${cy+sn*(r+10)}" style="stroke:var(--sun);stroke-width:2.5;stroke-linecap:round"/>`}return g};
+const fig=document.getElementById('prof');
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const narrow=W<620,wide=W>=900,L=W*.08,R=W*.92,top=58,bot=28;
+  const X=t=>L+t*(R-L),Y=e=>H-bot-e/3400*(H-top-bot);
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const far=[];for(let t=0;t<=1.001;t+=.04){const e=t<.03||t>.95?0:interp(Math.min(t+.03,1))*.8+rnd()*450;far.push([X(t),Y(e)])}
+  const near=[[X(0),Y(0)]].concat(stops.map(s=>[X(s.t),Y(s.e)]),[[X(1),Y(0)]]);
+  const ridge=curve(near);
+  let clouds='';const n=Math.round(W/11);for(let i=0;i<n;i++){const t=.25+rnd()*.42,r=7+rnd()*(narrow?9:15);clouds+=`<circle cx="${X(t)}" cy="${Y(1150+rnd()*320)}" r="${r}"/>`}
+  let dayg='';days.forEach(([a,b,l],i)=>{if(i)dayg+=`<line x1="${X(a)}" y1="${Y(interp(a))+8}" x2="${X(a)}" y2="${H}" style="stroke:#fff;stroke-opacity:.55;stroke-dasharray:3 4"/>`;dayg+=`<text class="dl" x="${(X(a)+X(b))/2}" y="${H-9}" text-anchor="middle">${narrow&&i===2?'12/9':l}</text>`});
+  let labs='';stops.filter(s=>s.n&&(!narrow||s.k)).forEach(s=>{
+    const x=X(s.t),y=Y(s.e),ly=s.lv?y-40:y-13;
+    const an=s.a||(x<46?'start':x>W-46?'end':'middle');
+    const el=s.e>=400&&(wide||s.top)?` <tspan class="el">${s.e.toLocaleString('en-US')} m</tspan>`:'';
+    if(s.lv)labs+=`<line x1="${x}" y1="${y-6}" x2="${x}" y2="${ly+5}" style="stroke:var(--mute);stroke-width:1"/>`;
+    labs+=s.stay?`<circle cx="${x}" cy="${y}" r="6.5" style="fill:var(--sun);stroke:#fff;stroke-width:2"/>`:`<circle cx="${x}" cy="${y}" r="4" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>`;
+    labs+=`<text class="lab" x="${x}" y="${ly}" text-anchor="${an}">${s.n}${el}</text>`});
+  const r=narrow?10:14;
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--land1)"/><stop offset="1" style="stop-color:var(--land2)"/></linearGradient></defs>
+<path d="${curve(far)} L${X(1)},${H} L${X(0)},${H}Z" style="fill:var(--far)"/>
+${sun(W*.04,Y(0),r,1)}${sun(W*.965,Y(0),r,1)}
+<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="url(#gs)"/>
+<path d="${ridge} L${X(1)},${H} L${X(0)},${H}Z" fill="url(#gl)"/>
+<path d="${ridge}" style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1.5"/>
+<g style="fill:var(--cloud);opacity:.88">${clouds}</g>
+${dayg}${sun(X(.43),24,narrow?8:11,0)}${labs}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+const P=h=>(h-5)/14*100;
+const rows=[
+  {n:'天祥–太魯閣口',d:'5 次放行',seg:[['w',6.5,18],['o',6.5,8],['o',10,10+5/60],['o',12,13],['o',15,15+5/60],['o',17,18],['x',18,18.5]],m:[7,'07:00 我們通過']},
+  {n:'關原–天祥',d:'雙向通行',seg:[['o',6.5,16.5],['x',16.5,18.5]],m:[16.25,'16:15 要回到關原以東']}];
+document.getElementById('clock').innerHTML=rows.map(r=>{
+  const segs=r.seg.map(([c,a,b])=>`<i class="${c}" style="left:${P(a)}%;width:${P(b)-P(a)}%"></i>`).join('');
+  const mp=P(r.m[0]),right=mp>60;
+  return `<div class="row"><h3>${r.n}<span>${r.d}</span></h3><div class="bar">${segs}</div><div class="mk"><b style="left:${mp}%"></b><span style="left:${mp}%;transform:translateX(${right?'calc(-100% + 2px)':'0'})">${r.m[1]}</span></div></div>`}).join('')
+  +`<div class="ticks">${[6,8,10,12,14,16,18].map(h=>`<span style="left:${P(h)}%">${String(h).padStart(2,'0')}:00</span>`).join('')}</div>`;
+
+const boxes=[...document.querySelectorAll('.checks input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem('trip-checks')||'{}')}catch(e){}
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('trip-checks',JSON.stringify(saved))}catch(e){}})});
+}
+</script>
